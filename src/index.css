@@ -1,0 +1,36 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-neon-green: #00FFA3;
+  --color-neon-red: #FF3D00;
+  --color-dark-bg: #090A0C;
+  --color-panel-bg: rgba(255, 255, 255, 0.015);
+  --color-border-subtle: rgba(255, 255, 255, 0.06);
+}
+
+/* Custom global styles to maintain Geometric Balance */
+body {
+  background-color: #090A0C;
+  color: #F1F2F4;
+  font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Scrollbar styles for the terminal feel */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.01);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #00FFA3;
+}
+

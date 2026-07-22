@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Solana Meme AI Sniper Bot & Copy Trader</title>
+    <!-- Prevent Uncaught TypeError: Cannot set property fetch of #<Window> which has only a getter -->
+    <script>
+      (function() {
+        try {
+          if (typeof window !== 'undefined') {
+            // Prevent formdata-polyfill from executing by dummy-implementing keys if needed
+            if (typeof window.FormData !== 'undefined' && !window.FormData.prototype.keys) {
+              window.FormData.prototype.keys = function* () {};
+            }
+          }
+        } catch (e) {
+          console.warn('[Early Fix] FormData keys patch error:', e);
+        }
+
+        try {
+          var targets = [
+            typeof window !== 'undefined' ? window : null,
+            typeof globalThis !== 'undefined' ? globalThis : null,
+            typeof self !== 'undefined' ? self : null
+          ];
+          for (var i = 0; i < targets.length; i++) {
+            var target = targets[i];
+            if (target && target.fetch) {
+              var originalFetch = target.fetch;
+              (function(orig) {
+                var activeFetch = orig;
+                Object.defineProperty(target, 'fetch', {
+                  configurable: true,
+                  enumerable: true,
+                  get: function() {
+                    return activeFetch;
+                  },
+                  set: function(v) {
+                    activeFetch = v || orig;
+                  }
+                });
+              })(originalFetch);
+            }
+          }
+        } catch (err) {
+          console.warn('[Early Fix] Global fetch patch error:', err);
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
